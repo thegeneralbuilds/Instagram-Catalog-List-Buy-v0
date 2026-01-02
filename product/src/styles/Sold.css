@@ -1,0 +1,148 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.sold-page {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%);
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  padding: 10px 20px;
+  background: #fbc02d;
+  color: #333;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #f9a825;
+  transform: translateX(-5px);
+}
+
+.sold-header {
+  background: linear-gradient(135deg, #fbc02d 0%, #ffca28 100%);
+  color: #333;
+  padding: 80px 20px 60px;
+  text-align: center;
+}
+
+.sold-header h1 {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.sold-header p {
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+.sold-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sold-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.sold-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(251, 192, 45, 0.3);
+}
+
+.sold-image {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+
+.sold-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.sold-card:hover .sold-image img {
+  transform: scale(1.05);
+}
+
+.sold-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(251, 192, 45, 0.95);
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sold-info {
+  padding: 20px;
+  text-align: center;
+}
+
+.sold-price {
+  font-size: 1.3rem;
+  color: #fbc02d;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .sold-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .sold-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px 15px;
+  }
+
+  .back-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+}
